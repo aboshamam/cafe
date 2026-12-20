@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بُنّ — محمصة وقهوة | نموذج تصميم</title>
+<meta name="description" content="نموذج تصميم لموقع كافيه ومحمصة. أسماء وأرقام وعناوين وصور خيالية.">
+<meta name="theme-color" content="#f7f2e8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%233f2a1e'/%3E%3Ctext x='16' y='23' font-family='serif' font-size='19' fill='%23f7f2e8' text-anchor='middle'%3E%D8%A8%3C/text%3E%3C/svg%3E">
+<style>
+@font-face{font-family:'Amiri';src:url('assets/fonts/amiri-700-arabic.woff2') format('woff2');font-weight:700;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E,U+2010-2011,U+204F,U+2E41;}
+@font-face{font-family:'Amiri';src:url('assets/fonts/amiri-700-latin.woff2') format('woff2');font-weight:700;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215;}
+@font-face{font-family:'PlexAr';src:url('assets/fonts/ibmplexsansarabic-400-arabic.woff2') format('woff2');font-weight:400;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF;}
+@font-face{font-family:'PlexAr';src:url('assets/fonts/ibmplexsansarabic-400-latin.woff2') format('woff2');font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC;}
+@font-face{font-family:'PlexAr';src:url('assets/fonts/ibmplexsansarabic-600-arabic.woff2') format('woff2');font-weight:600;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF;}
+@font-face{font-family:'PlexAr';src:url('assets/fonts/ibmplexsansarabic-600-latin.woff2') format('woff2');font-weight:600;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC;}
+
+:root{
+  --cream:#f7f2e8;
+  --cream-2:#efe7d7;
+  --ink:#1a1613;
+  --brown:#3f2a1e;
+  --olive:#6b7a45;
+  --grey:#7b7268;
+  --line:rgba(26,22,19,.16);
+  --line-soft:rgba(26,22,19,.09);
+  --line-dark:rgba(247,242,232,.2);
+  --display:'Amiri',Georgia,serif;
+  --text:'PlexAr','Helvetica Neue',Arial,sans-serif;
+  --pad:clamp(20px,4vw,64px);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--text);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+.shell{width:100%;max-width:1440px;margin-inline:auto;padding-inline:var(--pad)}
+.sample{background:var(--brown);color:rgba(247,242,232,.75);font-size:11px;letter-spacing:.1em;text-align:center;padding:9px 16px}
+.lat{font-family:var(--text);direction:ltr;unicode-bidi:isolate}
+
+/* nav */
+.top{position:relative;z-index:20;background:var(--cream);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:clamp(12px,2.2vw,36px);padding-block:15px}
+.brand{font-family:var(--display);font-size:30px;font-weight:700;line-height:1}
+.brand span{display:block;margin-top:3px;font-family:var(--text);font-size:10px;letter-spacing:.14em;color:var(--grey)}
+.links{display:flex;align-items:center;gap:clamp(12px,1.8vw,28px);margin-inline-start:auto;font-size:13.5px}
+.links a{padding-block:4px;border-bottom:1px solid transparent}
+.links a:hover{border-bottom-color:var(--ink)}
+.lang{display:flex;align-items:center;border:1px solid var(--line);border-radius:999px;overflow:hidden;font-size:11.5px}
+.lang button{background:none;border:0;padding:6px 11px;cursor:pointer;color:var(--grey)}
+.lang button[aria-pressed='true']{background:var(--ink);color:var(--cream)}
+.nav .cta{font-size:13px;padding:11px 18px;background:var(--brown);color:var(--cream);white-space:nowrap}
+.nav .cta:hover{background:var(--ink)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:15px 26px;font-size:14px;font-weight:600;border:1px solid var(--ink);background:var(--ink);color:var(--cream);cursor:pointer;transition:background .18s,color .18s,border-color .18s}
+.btn:hover{background:var(--brown);border-color:var(--brown)}
+.btn-line{background:transparent;color:var(--ink)}
+.btn-line:hover{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+
+/* hero */
+.hero{padding-block:clamp(30px,4vw,64px) 0;border-bottom:1px solid var(--line)}
+.hero-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.72fr);gap:clamp(20px,4vw,64px);align-items:end}
+.kicker{display:flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.14em;color:var(--olive);margin:0 0 18px}
+.kicker::after{content:'';width:40px;height:1px;background:var(--olive);opacity:.6}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(46px,8vw,124px);line-height:.92;letter-spacing:-.02em;margin:0 0 18px}
+h1 em{font-style:normal;color:var(--brown)}
+.hero-side{padding-bottom:10px}
+.hero-side p{margin:0 0 16px;font-size:clamp(14.5px,1.3vw,17px);line-height:1.75;color:#4a423a;max-width:38ch}
+.hours-line{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12.5px;color:var(--grey);border-top:1px solid var(--line-soft);padding-top:14px}
+.hours-line b{color:var(--ink);font-weight:600}
+.hero-strip{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:2px;margin-top:clamp(24px,3.4vw,44px)}
+.hero-strip figure{margin:0;overflow:hidden;background:var(--cream-2)}
+.hero-strip img{width:100%;height:100%;object-fit:cover;aspect-ratio:1/1}
+.hero-strip figcaption{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* section head */
+.band{padding-block:clamp(48px,6.4vw,96px)}
+.label{display:flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.14em;color:var(--olive);margin:0 0 16px}
+.label::after{content:'';width:40px;height:1px;background:var(--olive);opacity:.6}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(30px,4vw,56px);line-height:1.06;letter-spacing:-.01em;margin:0 0 16px;max-width:26ch}
+.sub{font-size:clamp(14.5px,1.25vw,17px);line-height:1.75;color:#4a423a;max-width:58ch;margin:0}
+
+/* menu */
+.menu{border-top:1px solid var(--line)}
+.menu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(24px,5vw,72px);margin-top:clamp(26px,3.6vw,44px)}
+.menu-col{min-width:0}
+.menu-sec{padding-block:22px;border-top:1px solid var(--line)}
+.menu-sec:first-child{border-top:0;padding-top:0}
+.menu-sec h3{font-family:var(--display);font-weight:700;font-size:clamp(21px,2.3vw,30px);margin:0 0 4px}
+.menu-sec .sec-note{margin:0 0 12px;font-size:12px;color:var(--grey)}
+.item{display:flex;align-items:baseline;gap:10px;padding-block:9px;border-bottom:1px dotted rgba(26,22,19,.22)}
+.item:last-child{border-bottom:0}
+.item-name{font-size:15.5px;font-weight:600;white-space:nowrap}
+.item-desc{font-size:12px;color:var(--grey);font-weight:400;white-space:normal}
+.item-dots{flex:1;border-bottom:1px dotted rgba(26,22,19,.28);transform:translateY(-4px)}
+.item-price{font-family:var(--display);font-size:18px;font-weight:700;white-space:nowrap}
+.item-price i{font-family:var(--text);font-style:normal;font-size:11px;color:var(--grey);font-weight:400}
+.menu-foot{margin-top:26px;font-size:12.5px;color:var(--grey);border-top:1px solid var(--line-soft);padding-top:14px}
+
+/* bleed */
+.bleed{margin:0;position:relative}
+.bleed img{width:100%;height:clamp(240px,42vw,560px);object-fit:cover}
+.bleed figcaption{position:absolute;inset-inline-start:0;bottom:0;background:rgba(26,22,19,.66);color:rgba(247,242,232,.92);font-size:11px;padding:9px 14px}
+
+/* roastery */
+.roast{background:var(--brown);color:var(--cream)}
+.roast .label{color:rgba(247,242,232,.7)}
+.roast .label::after{background:rgba(247,242,232,.5)}
+.roast h2{color:var(--cream)}
+.roast .sub{color:rgba(247,242,232,.72)}
+.roast-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line-dark);border:1px solid var(--line-dark);margin-top:clamp(26px,3.6vw,44px)}
+.roast-facts div{background:var(--brown);padding:clamp(18px,2.4vw,28px)}
+.roast-facts b{display:block;font-family:var(--display);font-size:clamp(19px,2.1vw,26px);line-height:1.2;margin-bottom:8px}
+.roast-facts span{display:block;font-size:12.5px;line-height:1.7;color:rgba(247,242,232,.66)}
+
+/* booking */
+.book{border-top:1px solid var(--line)}
+.book-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:clamp(26px,5vw,76px);align-items:start}
+.facts{list-style:none;margin:24px 0 0;padding:0;border-top:1px solid var(--line)}
+.facts li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line-soft);font-size:13.5px}
+.facts li span{color:var(--grey)}
+.facts li b{font-weight:600;text-align:end}
+.phone{font-family:var(--display);font-size:clamp(25px,3vw,38px);line-height:1.2;margin:24px 0 6px}
+.phone a{border-bottom:1px solid var(--line)}
+.note{font-size:12.5px;color:var(--grey);margin:0}
+form{background:var(--cream-2);border:1px solid var(--line);padding:clamp(20px,3vw,34px)}
+.form-title{font-family:var(--display);font-size:clamp(20px,2.2vw,27px);font-weight:700;margin:0 0 18px}
+.field{display:block;margin-bottom:15px}
+.field span{display:block;font-size:11px;letter-spacing:.08em;color:var(--grey);margin-bottom:5px}
+.field input,.field select,.field textarea{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);padding:8px 0 10px;font-family:inherit;font-size:15px;color:var(--ink);border-radius:0;direction:rtl;text-align:right}
+html[lang='en'] .field input,html[lang='en'] .field select,html[lang='en'] .field textarea{direction:ltr;text-align:left}
+.field input[type='tel']{direction:ltr;text-align:right}
+.field input:focus,.field select:focus,.field textarea:focus{outline:0;border-bottom-color:var(--brown)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px}
+form .btn{width:100%;margin-top:6px}
+.form-note{margin:13px 0 0;font-size:12.5px;color:var(--brown);border-top:1px solid var(--line);padding-top:11px}
+.form-note[hidden]{display:none}
+
+/* footer */
+footer{background:var(--ink);color:rgba(247,242,232,.72);padding-block:clamp(32px,4vw,52px)}
+.foot{display:flex;flex-wrap:wrap;gap:24px 44px;justify-content:space-between;align-items:flex-start}
+.foot-brand{font-family:var(--display);font-size:26px;color:var(--cream)}
+.foot-brand span{display:block;margin-top:6px;font-family:var(--text);font-size:11.5px;color:rgba(247,242,232,.55)}
+.foot-cols{display:flex;flex-wrap:wrap;gap:22px 40px;font-size:13px}
+.foot-cols a:hover{border-bottom:1px solid rgba(247,242,232,.6)}
+.foot-end{display:flex;flex-direction:column;gap:6px;font-size:11.5px;color:rgba(247,242,232,.5);max-width:34ch}
+.foot-rule{border-top:1px solid var(--line-dark);margin-top:clamp(24px,3vw,36px);padding-top:14px;display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:space-between;font-size:11.5px;color:rgba(247,242,232,.5)}
+
+.reveal{opacity:0;transform:translateY(12px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+
+@media (max-width:900px){
+  .hero-top{grid-template-columns:1fr}
+  .hero-side p{max-width:100%}
+  .links{display:none}
+  .nav{gap:10px;justify-content:space-between}
+  .nav .cta{padding:10px 14px;font-size:12px}
+  .menu-grid{grid-template-columns:1fr}
+  .book-in{grid-template-columns:1fr}
+  .roast-facts{grid-template-columns:1fr}
+  h2{max-width:100%}
+}
+@media (max-width:620px){
+  .hero-strip{grid-template-columns:1fr 1fr}
+  .hero-strip figure:first-child{grid-column:span 2}
+  .hero-strip img{aspect-ratio:4/3}
+  .row2,.row3{grid-template-columns:1fr}
+  .brand{font-size:26px}
+}
+</style>
+</head>
+<body>
+
+<div class="sample" data-en="Design sample · fictional names, numbers and images">نموذج تصميم · أسماء وأرقام وصور خيالية</div>
+
+<header class="top">
+  <div class="shell nav">
+    <a class="brand" href="#top">بُنّ<span data-en="Roastery and coffee">محمصة وقهوة</span></a>
+    <nav class="links" aria-label="Sections">
+      <a href="#menu" data-en="Menu">القائمة</a>
+      <a href="#roast" data-en="The roastery">المحمصة</a>
+      <a href="#book" data-en="Booking">الحجز</a>
+      <a href="#where" data-en="Where">المكان</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="ar" aria-pressed="true">ع</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+    <a class="cta" href="#book" data-en="Book a table">احجز ترابيزة</a>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="shell">
+    <div class="hero-top">
+      <div>
+        <p class="kicker" data-en="Roastery · Downtown Cairo">محمصة · وسط البلد</p>
+        <h1><span data-en="Coffee, roasted">قهوة،</span><br><em data-en="on Sunday.">تتحمّص الأحد.</em></h1>
+      </div>
+      <div class="hero-side">
+        <p data-en="A small roastery with twelve seats. We roast once a week, grind to order, and write the roast date on the bag. Breakfast is served until noon, and the kitchen closes at ten.">محمصة صغيرة فيها اتناشر كرسي. بنحمّص مرة في الأسبوع، وبنطحن على الطلب، وتاريخ التحميص مكتوب على الكيس. الفطار لحد الظهر، والمطبخ بيقفل عشرة بالليل.</p>
+        <div class="hours-line">
+          <span><b data-en="Every day">كل يوم</b> <span data-en="7 am to 11 pm">7 ص لـ 11 م</span></span>
+          <span><b data-en="Roast day">يوم التحميص</b> <span data-en="Sunday">الأحد</span></span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-strip">
+      <figure><img src="assets/hero1.jpg" width="900" height="1350" alt="مطاحن البن على المنضدة" data-en-alt="Coffee grinders on the counter"><figcaption data-en="Illustrative image">صورة توضيحية</figcaption></figure>
+      <figure><img src="assets/hero2.jpg" width="1200" height="800" alt="رفوف خشب وماكينة إسبريسو" data-en-alt="Wood shelves and an espresso machine"><figcaption data-en="Illustrative image">صورة توضيحية</figcaption></figure>
+      <figure><img src="assets/hero3.jpg" width="900" height="600" alt="نباتات على منضدة الكافيه" data-en-alt="Plants on the cafe counter"><figcaption data-en="Illustrative image">صورة توضيحية</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band menu" id="menu">
+  <div class="shell">
+    <p class="label" data-en="Menu">القائمة</p>
+    <h2 data-en="Eight drinks, eight plates, and a kitchen that does not pretend">تمن مشروبات، وتمن أطباق، ومطبخ مش&nbsp;بيدّعي</h2>
+    <p class="sub" data-en="The prices below are the whole price. No service charge and no minimum, and the water is on the counter.">الأسعار اللي تحت هي السعر كامل. مفيش خدمة ومفيش حد أدنى، والميّة على الكونتر.</p>
+
+    <div class="menu-grid">
+      <div class="menu-col">
+        <div class="menu-sec">
+          <h3 data-en="Coffee">قهوة</h3>
+          <p class="sec-note" data-en="Espresso from our house blend, or a single origin by the cup">إسبريسو من خلطتنا، أو محصول واحد بالكوب</p>
+          <div class="item"><span class="item-name"><span class="lat">Espresso</span></span><span class="item-dots"></span><span class="item-price">40 <i data-en="EGP">ج.م</i></span></div>
+          <div class="item"><span class="item-name"><span class="lat">Flat white</span></span><span class="item-dots"></span><span class="item-price">60 <i data-en="EGP">ج.م</i></span></div>
+          <div class="item"><span class="item-name"><span class="lat">V60</span> <span class="item-desc" data-en="single origin, ask what is open">محصول واحد، اسأل على المفتوح</span></span><span class="item-dots"></span><span class="item-price">75 <i data-en="EGP">ج.م</i></span></div>
+          <div class="item"><span class="item-name"><span class="lat">Cold brew</span></span><span class="item-dots"></span><span class="item-price">65 <i data-en="EGP">ج.م</i></span></div>
+          <div class="item"><span class="item-name" data-en="Turkish coffee">قهوة تركي</span><span class="item-dots"></span><span class="item-price">35 <i data-en="EGP">ج.م</i></span></div>
+        </div>
+
+        <div class="menu-sec">
+          <h3 data-en="Not coffee">مش قهوة</h3>
+          <div class="item"><span class="item-name" data-en="Mint and lemon">نعناع وليمون</span><span class="item-dots"></span><span class="item-price">45 <i data-en="EGP">ج.م</i></span></div>
+          <div class="item"><span class="item-name" data-en="Hibiscus, hot or cold">كركديه، سخن أو ساقع</span><span class="item-dots"></span><span class="item-price">40 <i data-en="EGP">ج.م</i></span></div>
+          <div class="item"><span class="item-name" data-en="Hot chocolate">شوكولاتة سخنة</span><span class="item-dots"></span><span class="item-price">70 <i data-en="EGP">ج.م</i></span></div>
+        </div>
+      </div>
+
+      <div class="menu-col">
+        <div class="menu-sec">
+          <h3 data-en="Breakfast, until noon">فطار، لحد الظهر</h3>
+          <div class="item"><span class="item-name" data-en="Foul with olive oil">فول بالزيت الحار</span><span class="item-dots"></span><span class="item-price">55 <i data-en="EGP">ج.م</i></span></div>
+          <div class="item"><span class="item-name" data-en="Ta'meya, four pieces">طعمية، أربع قطع</span><span class="item-dots"></span><span class="item-price">35 <i data-en="EGP">ج.م</i></span></div>
+          <div class="item"><span class="item-name" data-en="Shakshuka with feta">شكشوكة بجبنة فيتا</span><span class="item-dots"></span><span class="item-price">85 <i data-en="EGP">ج.م</i></span></div>
+          <div class="item"><span class="item-name" data-en="Feteer with honey and cheese">فطير بالعسل والجبنة</span><span class="item-dots"></span><span class="item-price">95 <i data-en="EGP">ج.م</i></span></div>
+        </div>
+
+        <div class="menu-sec">
+          <h3 data-en="Sandwiches and sweets">ساندويتشات وحلويات</h3>
+          <div class="item"><span class="item-name" data-en="Grilled halloumi">حلوم مشوي</span><span class="item-dots"></span><span class="item-price">90 <i data-en="EGP">ج.م</i></span></div>
+          <div class="item"><span class="item-name" data-en="Chicken in yoghurt">دجاج بالزبادي</span><span class="item-dots"></span><span class="item-price">95 <i data-en="EGP">ج.م</i></span></div>
+          <div class="item"><span class="item-name" data-en="Om Ali">أم علي</span><span class="item-dots"></span><span class="item-price">75 <i data-en="EGP">ج.م</i></span></div>
+          <div class="item"><span class="item-name" data-en="Lemon cheesecake">تشيز كيك ليمون</span><span class="item-dots"></span><span class="item-price">70 <i data-en="EGP">ج.م</i></span></div>
+        </div>
+      </div>
+    </div>
+
+    <p class="menu-foot" data-en="Beans by the kilo: 320 EGP for the house blend, 380 for a single origin. Bring your own bag and take 20 off.">البن بالكيلو: 320 ج.م للخلطة، و380 للمحصول الواحد. هات كيسك وخصم 20 ج.م.</p>
+  </div>
+</section>
+
+<figure class="bleed">
+  <img src="assets/food.jpg" width="2000" height="1333" alt="فطار على ترابيزة خشب: شكشوكة وفول وعيش" data-en-alt="Breakfast on a wooden table: shakshuka, beans and bread">
+  <figcaption data-en="Breakfast. Illustrative image.">الفطار. صورة توضيحية.</figcaption>
+</figure>
+
+<section class="band roast" id="roast">
+  <div class="shell">
+    <p class="label" data-en="The roastery">المحمصة</p>
+    <h2 data-en="One roast a week">تحميصة واحدة في الأسبوع</h2>
+    <p class="sub" data-en="The roast date is on the bag. We buy green coffee twice a year and roast it here on a 5 kg drum, every Sunday morning. Whatever is left from the week goes home with the staff; nothing sits on the shelf for a month.">تاريخ التحميص مكتوب على الكيس. بنشتري البن الأخضر مرتين في السنة، وبنحمّصه هنا على أسطوانة 5 كيلو، كل يوم الأحد الصبح. اللي يفضل من الأسبوع بيروح مع الطاقم؛ مفيش حاجة بتقعد على الرف شهر.</p>
+    <div class="roast-facts">
+      <div><b data-en="5 kg drum">أسطوانة 5 كيلو</b><span data-en="Roasted here, in the room you are sitting in">بيتحمّص هنا، في نفس الأوضة اللي إنت قاعد فيها</span></div>
+      <div><b data-en="Origins">مصادر البن</b><span data-en="Ethiopia for the filter, Brazil for the espresso">إثيوبيا للفلتر، والبرازيل للإسبريسو</span></div>
+      <div><b data-en="Sunday, 9 am">الأحد، 9 الصبح</b><span data-en="Come and watch; the door is open">تعالى اتفرج؛ الباب مفتوح</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band book" id="book">
+  <div class="shell book-in">
+    <div id="where">
+      <p class="label" data-en="Book a table">احجز ترابيزة</p>
+      <h2 data-en="Twelve seats, and we keep two for walk-ins">اتناشر كرسي، وبنحجز اتنين للي جاي من غير ميعاد</h2>
+      <p class="sub" data-en="A table is held for fifteen minutes after the time you book. For groups of six or more, call us instead of using the form.">الترابيزة بتتحفظ ربع ساعة بعد الميعاد. للمجموعات ستة أو أكتر، كلمنا بدل الفورم.</p>
+      <ul class="facts">
+        <li><span data-en="Address">العنوان</span><b data-en="4 El-Darb Street, Downtown Cairo">4 شارع الدرب، وسط البلد</b></li>
+        <li><span data-en="Every day">كل يوم</span><b data-en="7 am to 11 pm">7 ص لـ 11 م</b></li>
+        <li><span data-en="Kitchen">المطبخ</span><b data-en="Until 10 pm">لحد 10 م</b></li>
+        <li><span data-en="Roast day">يوم التحميص</span><b data-en="Sunday, 9 am">الأحد، 9 ص</b></li>
+      </ul>
+      <p class="phone"><a href="tel:01060000000"><span dir="ltr" style="unicode-bidi:isolate">0106 000 0000</span></a></p>
+      <p class="note" data-en="A sample number for this design. No real cafe answers it.">رقم خيالي في نموذج التصميم. مفيش كافيه حقيقي بيرد عليه.</p>
+    </div>
+
+    <form id="book-form" novalidate>
+      <p class="form-title" data-en="Book a table">احجز ترابيزة</p>
+      <label class="field"><span data-en="Name">الاسم</span><input type="text" name="name" placeholder="الاسم بالكامل" data-en-placeholder="Full name" autocomplete="name"></label>
+      <label class="field"><span data-en="Mobile">الموبايل</span><input type="tel" name="phone" placeholder="01xxxxxxxxx" data-en-placeholder="01xxxxxxxxx" autocomplete="tel"></label>
+      <div class="row3">
+        <label class="field"><span data-en="Day">اليوم</span>
+          <select name="day">
+            <option data-en="Today">النهاردة</option>
+            <option data-en="Tomorrow">بكرة</option>
+            <option data-en="This week">الأسبوع ده</option>
+          </select>
+        </label>
+        <label class="field"><span data-en="Time">الساعة</span>
+          <select name="time">
+            <option>8:00</option>
+            <option>10:00</option>
+            <option>12:00</option>
+            <option>15:00</option>
+            <option>18:00</option>
+            <option>20:00</option>
+          </select>
+        </label>
+        <label class="field"><span data-en="People">عدد الأفراد</span>
+          <select name="people">
+            <option>2</option>
+            <option>3</option>
+            <option>4</option>
+            <option>5</option>
+          </select>
+        </label>
+      </div>
+      <label class="field"><span data-en="Anything we should know">حاجة محتاجين نعرفها</span><textarea name="note" rows="2" placeholder="ترابيزة بعيد عن الباب، أو كرسي للطفل" data-en-placeholder="A table away from the door, or a high chair"></textarea></label>
+      <button class="btn" type="submit" data-en="Send the request">ابعت الطلب</button>
+      <p class="form-note" id="form-note" hidden data-en="This is a design sample. Nothing was sent and no table was booked.">ده نموذج تصميم. مفيش حاجة اتبعتت ومفيش ترابيزة اتحجزت.</p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="shell">
+    <div class="foot">
+      <div class="foot-brand">بُنّ<span data-en="Roastery and coffee · Downtown Cairo">محمصة وقهوة · وسط البلد</span></div>
+      <div class="foot-cols">
+        <a href="#menu" data-en="Menu">القائمة</a>
+        <a href="#roast" data-en="The roastery">المحمصة</a>
+        <a href="#book" data-en="Book a table">احجز ترابيزة</a>
+        <a href="#where" data-en="Where">المكان</a>
+      </div>
+      <div class="foot-end">
+        <span data-en="4 El-Darb Street, Downtown Cairo">4 شارع الدرب، وسط البلد</span>
+        <span dir="ltr" style="unicode-bidi:isolate">0106 000 0000</span>
+      </div>
+    </div>
+    <div class="foot-rule">
+      <span data-en="Design sample. Fictional cafe, names, numbers and images.">نموذج تصميم. كافيه وأسماء وأرقام وصور خيالية.</span>
+      <span data-en="No cookies, no tracking, no external requests.">مفيش كوكيز، مفيش تتبع، مفيش طلبات خارجية.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// بُنّ — language toggle and sample form. No dependencies.
+(function () {
+    'use strict';
+
+    var titles = {
+        ar: 'بُنّ — محمصة وقهوة | نموذج تصميم',
+        en: 'Bunn — roastery and coffee | design sample'
+    };
+    var descriptions = {
+        ar: 'نموذج تصميم لموقع كافيه ومحمصة. أسماء وأرقام وعناوين وصور خيالية.',
+        en: 'A design sample for a cafe and roastery. Fictional names, numbers and images.'
+    };
+
+    var texts = [].slice.call(document.querySelectorAll('[data-en]')).map(function (el) {
+        return { el: el, ar: el.textContent };
+    });
+    var alts = [].slice.call(document.querySelectorAll('[data-en-alt]')).map(function (el) {
+        return { el: el, ar: el.getAttribute('alt') || '' };
+    });
+    var placeholders = [].slice.call(document.querySelectorAll('[data-en-placeholder]')).map(function (el) {
+        return { el: el, ar: el.getAttribute('placeholder') || '' };
+    });
+
+    function applyLang(lang) {
+        var arabic = lang !== 'en';
+        document.documentElement.lang = arabic ? 'ar' : 'en';
+        document.documentElement.dir = arabic ? 'rtl' : 'ltr';
+        document.title = titles[arabic ? 'ar' : 'en'];
+        var meta = document.querySelector('meta[name="description"]');
+        if (meta) meta.setAttribute('content', descriptions[arabic ? 'ar' : 'en']);
+        texts.forEach(function (entry) {
+            entry.el.textContent = arabic ? entry.ar : entry.el.getAttribute('data-en');
+        });
+        alts.forEach(function (entry) {
+            entry.el.setAttribute('alt', arabic ? entry.ar : entry.el.getAttribute('data-en-alt'));
+        });
+        placeholders.forEach(function (entry) {
+            entry.el.setAttribute('placeholder', arabic ? entry.ar : entry.el.getAttribute('data-en-placeholder'));
+        });
+        [].forEach.call(document.querySelectorAll('.lang button'), function (button) {
+            button.setAttribute('aria-pressed', String(button.getAttribute('data-lang') === (arabic ? 'ar' : 'en')));
+        });
+    }
+
+    [].forEach.call(document.querySelectorAll('.lang button'), function (button) {
+        button.addEventListener('click', function () {
+            applyLang(button.getAttribute('data-lang'));
+        });
+    });
+
+    var form = document.getElementById('book-form');
+    if (form) {
+        form.addEventListener('submit', function (event) {
+            event.preventDefault();
+            var note = document.getElementById('form-note');
+            if (note) note.hidden = false;
+        });
+    }
+
+    var targets = [].slice.call(document.querySelectorAll('.band, .menu-sec, .roast-facts div, .hero-strip figure'));
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduce && 'IntersectionObserver' in window) {
+        targets.forEach(function (el) { el.classList.add('reveal'); });
+        var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('in');
+                    io.unobserve(entry.target);
+                }
+            });
+        }, { rootMargin: '0px 0px -8% 0px', threshold: 0.06 });
+        targets.forEach(function (el) { io.observe(el); });
+    }
+})();
+</script>
+</body>
+</html>
